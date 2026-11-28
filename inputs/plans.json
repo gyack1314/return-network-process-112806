@@ -1,0 +1,60 @@
+{
+  "limits": {
+    "budget": 2,
+    "horizon": 7,
+    "minEventual": "9/10",
+    "minWithin": "3/4"
+  },
+  "actions": [
+    {
+      "id": "staff",
+      "cost": 2,
+      "replace": {
+        "q": [
+          "1/2",
+          "3/4"
+        ]
+      }
+    },
+    {
+      "id": "redirect",
+      "cost": 1,
+      "change": {
+        "side": {
+          "lost": "1/8",
+          "loop": "7/8"
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "round-extra",
+      "restrict": {
+        "q": [
+          "1/2",
+          "3/4"
+        ]
+      },
+      "source": "side",
+      "kind": "independent accepted parameter bound"
+    }
+  ],
+  "tests": [
+    {
+      "id": "trap",
+      "set": {
+        "p": "1/4",
+        "q": "1"
+      }
+    },
+    {
+      "id": "zero-entry",
+      "set": {
+        "p": "0",
+        "q": "1"
+      },
+      "asIndependentRule": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+parameter p in [1/4,1/2]
+state entrance -> loop:p, check:1-p
+state check -> recovered:1
+state loop -> side:q, check:1-q
+state side -> loop:1
+terminal lost
+parameter q in [1/2,1]
+constraint p+q<=5/4
+terminal recovered
+measure success from entrance to recovered
+measure time from entrance to recovered
