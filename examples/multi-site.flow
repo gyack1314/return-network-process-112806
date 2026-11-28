@@ -1,0 +1,23 @@
+# 多展点示例：同一来源参数约束多个分支 + 条件移动 + 孤立循环。
+# 小批量（small）物品在 booth-a 被直接退给借用方，可能长期在两站间循环；
+# 标准批量（standard）走正常入库路径。
+
+parameter a in [1/10, 2/5]
+parameter b in [0, 1/2]
+constraint a+b <= 3/5
+
+attribute batch in [standard, small]
+
+state booth-a -> depot:a, partner:1-a if batch=standard
+state booth-a -> partner:b, booth-a:1-b if batch=small
+state partner -> booth-a:1
+state depot -> recovered:1
+state transit -> depot:1
+state island -> island:1
+
+terminal recovered
+terminal lost
+
+start booth-a where batch=small
+measure success from booth-a to recovered
+measure time from booth-a to recovered

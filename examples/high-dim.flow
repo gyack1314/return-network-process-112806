@@ -1,0 +1,21 @@
+# 高维参数模型：11 个独立参数超出精确顶点枚举上限（MAX_EXACT_PARAMS=10）。
+# 系统必须明确上报“长期算不清”，限期等可确定的结论仍可给出，
+# 而不是用有限轮模拟冒充长期归还保证。
+
+parameter a1 in [0, 1/4]
+parameter a2 in [0, 1/4]
+parameter a3 in [0, 1/4]
+parameter a4 in [0, 1/4]
+parameter a5 in [0, 1/4]
+parameter a6 in [0, 1/4]
+parameter a7 in [0, 1/4]
+parameter a8 in [0, 1/4]
+parameter a9 in [0, 1/4]
+parameter a10 in [0, 1/4]
+parameter a11 in [0, 1/4]
+
+state s -> recovered:a1, loop:1-a1
+state loop -> recovered:a2, s:1-a2
+terminal recovered
+
+measure success from s to recovered

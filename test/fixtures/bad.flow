@@ -1,0 +1,4 @@
+parameter p in [0,1]
+bogus declaration here
+state s -> s:1
+terminal recovered

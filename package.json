@@ -7,6 +7,10 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "compile": "node src/cli.mjs compile inputs/return.flow",
+    "verify": "node src/cli.mjs verify inputs/return.flow --horizon 7 --min-eventual 9/10 --min-within 3/4",
+    "compare": "node src/cli.mjs compare inputs/return.flow inputs/plans.json",
+    "recheck": "node src/cli.mjs recheck inputs/return.flow inputs/plans.json"
   }
 }

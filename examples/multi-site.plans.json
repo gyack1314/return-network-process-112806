@@ -1,0 +1,70 @@
+{
+  "limits": {
+    "budget": 3,
+    "horizon": 6,
+    "minEventual": "9/10",
+    "minWithin": "1/2",
+    "quantity": 200
+  },
+  "actions": [
+    {
+      "id": "collector",
+      "cost": 2,
+      "change": {
+        "booth-a": {
+          "guard": { "batch": "small" },
+          "edges": {
+            "partner": "b/2",
+            "booth-a": null,
+            "transit": "1-b/2"
+          }
+        }
+      }
+    },
+    {
+      "id": "tighten-b",
+      "cost": 1,
+      "replace": {
+        "b": ["1/10", "1/2"]
+      }
+    },
+    {
+      "id": "expensive-overhaul",
+      "cost": 5,
+      "change": {
+        "booth-a": {
+          "recovered": "1/4",
+          "booth-a": "3/4"
+        }
+      }
+    },
+    {
+      "id": "broken-normalization",
+      "cost": 1,
+      "change": {
+        "booth-a": {
+          "partner": "1/2"
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "field-b-bound",
+      "restrict": {
+        "b": ["1/5", "1/2"]
+      },
+      "source": "booth-a",
+      "kind": "independent accepted parameter bound"
+    }
+  ],
+  "tests": [
+    {
+      "id": "worst-loop",
+      "set": {
+        "a": "1/10",
+        "b": "0"
+      }
+    }
+  ]
+}
